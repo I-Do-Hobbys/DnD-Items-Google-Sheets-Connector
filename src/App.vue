@@ -1,8 +1,17 @@
 <template>
   <v-app>
     <v-main>
+      <v-btn :disabled="page === 'shop_items'" @click="PageSwitch('shop_items')">
+        Shop Items
+      </v-btn>
+      <v-btn :disabled="page === 'guild_items'" @click="PageSwitch('guild_items')">
+        Guild Items
+      </v-btn>
+      <v-btn :disabled="page === 'guild_recipes'" @click="PageSwitch('guild_recipes')">
+        Guild Recipes
+      </v-btn>
       <!-- <router-view /> -->
-      <v-container fluid class="pa-0">
+      <v-container v-if="page === 'shop_items'" fluid class="pa-0">
         <v-text-field
           v-model="search"
           append-inner-icon="mdi-magnify"
@@ -17,12 +26,12 @@
         :fixed-header=true
         :hover=true
         :search="search"
-        height="96vh"
+        height="81vh"
         >
           <!-- Tooltip for the "name" column -->
           <template #item.name="{ item }">
             <div class="d-flex align-center justify-space-between ga-2">
-              <v-tooltip :interactive=true location="end" :text="items.find(i => i.name === item.name)?.description || 'No description'">
+              <v-tooltip :interactive=true location="end" :text="mainItems.find(i => i.name === item.name)?.description || 'No description'">
                 <template #activator="{ props }">
                   <span v-bind="props">{{ item.name }}</span>
                 </template>
@@ -31,17 +40,23 @@
                 density="compact"
                 size="x-large"
                 icon
-                :href="items.find(i => i.name === item.name)?.url"
+                :href="mainItems.find(i => i.name === item.name)?.url"
                 target="_blank"
                 rel="noopener"
-                :disabled="!items.find(i => i.name === item.name)?.url"
+                :disabled="!mainItems.find(i => i.name === item.name)?.url"
               >
-                <v-icon v-if="items.find(i => i.name === item.name)?.url" icon="mdi-link-variant" />
+                <v-icon v-if="mainItems.find(i => i.name === item.name)?.url" icon="mdi-link-variant" />
                 <v-icon v-else icon="mdi-link-variant-off" />
               </v-btn>
             </div>
           </template>
         </v-data-table-virtual>
+      </v-container>
+      <v-container v-if="page === 'guild_items'" fluid class="pa-0">
+
+      </v-container>
+      <v-container v-if="page === 'guild_recipes'" fluid class="pa-0">
+
       </v-container>
     </v-main>
   </v-app>
@@ -52,9 +67,10 @@
   import axios from 'axios';
 
   const serverAddress = "http://localhost:5000/api/sheet_data"
-  const items = ref([]);
+  const mainItems = ref([]);
   const filteredItems = ref([]);
-  const search = ref('')
+  const search = ref('');
+  const page = ref('shop_items');
 
   watch(filteredItems, (newVal) => {
     console.log('filteredItems:', newVal);
@@ -66,8 +82,8 @@
       const response = await axios.get(serverAddress);
       // console.log(response?.data);
       console.log(response.status);
-      items.value = response?.data;
-      filteredItems.value = items.value
+      mainItems.value = response?.data;
+      filteredItems.value = mainItems.value
       .filter(item => item.visible !== "FALSE") // exclude if visible is explicitly false
       .map(({ description, url, visible, available_from, ...rest }) => rest);
 
@@ -78,6 +94,15 @@
     }
 
   });
+
+  async function SheetConnectorAPI(params) {
+    
+  }
+
+  function PageSwitch(pageToSwitchTo) {
+    page.value = pageToSwitchTo;
+  }
+
 </script>
 
 <style scoped>
