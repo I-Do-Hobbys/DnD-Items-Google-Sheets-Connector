@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-main>
-      <v-btn :disabled="page === 'shop_items'" @click="PageSwitch('shop_items')">
+      <!-- <v-btn :disabled="page === 'shop_items'" @click="PageSwitch('shop_items')">
         Shop Items
       </v-btn>
       <v-btn :disabled="page === 'guild_items'" @click="PageSwitch('guild_items')">
@@ -9,7 +9,7 @@
       </v-btn>
       <v-btn :disabled="page === 'guild_recipes'" @click="PageSwitch('guild_recipes')">
         Guild Recipes
-      </v-btn>
+      </v-btn> -->
       <!-- <router-view /> -->
       <v-container v-if="page === 'shop_items'" fluid class="pa-0">
         <v-text-field
@@ -26,7 +26,7 @@
         :fixed-header=true
         :hover=true
         :search="search"
-        height="81vh"
+        height="94vh"
         >
           <!-- Tooltip for the "name" column -->
           <template #item.name="{ item }">
@@ -52,12 +52,12 @@
           </template>
         </v-data-table-virtual>
       </v-container>
-      <v-container v-if="page === 'guild_items'" fluid class="pa-0">
+      <!-- <v-container v-if="page === 'guild_items'" fluid class="pa-0">
 
       </v-container>
       <v-container v-if="page === 'guild_recipes'" fluid class="pa-0">
 
-      </v-container>
+      </v-container> -->
     </v-main>
   </v-app>
 </template>
