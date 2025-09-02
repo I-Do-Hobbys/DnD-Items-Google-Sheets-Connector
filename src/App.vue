@@ -66,7 +66,7 @@
   import { onMounted, ref, watch } from 'vue';
   import axios from 'axios';
 
-  const serverAddress = "http://localhost:5000/api/sheet_data"
+  const serverAddress = import.meta.env.VITE_API_URL
   const mainItems = ref([]);
   const filteredItems = ref([]);
   const search = ref('');
@@ -83,10 +83,14 @@
       // console.log(response?.data);
       console.log(response.status);
       mainItems.value = response?.data;
-      filteredItems.value = mainItems.value
-      .filter(item => item.visible !== "FALSE") // exclude if visible is explicitly false
-      .map(({ description, url, visible, available_from, ...rest }) => rest);
-
+      if(Array.isArray(mainItems.value)){
+        filteredItems.value = mainItems.value
+        .filter(item => item.visible !== "FALSE") // exclude if visible is explicitly false
+        .map(({ description, url, visible, available_from, ...rest }) => rest);
+      }
+      else{
+        console.warn("No array present in response data");
+      }
     }
     catch(error)
     {
