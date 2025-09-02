@@ -95,10 +95,6 @@
 
   });
 
-  async function SheetConnectorAPI(params) {
-    
-  }
-
   function PageSwitch(pageToSwitchTo) {
     page.value = pageToSwitchTo;
   }
