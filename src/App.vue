@@ -56,7 +56,7 @@
           :items="filteredItems"
           :fixed-header="true"
           :hover="true"
-          height="94vh"
+          height="89vh"
         >
           <!-- Tooltip for the "name" column -->
           <template #item.name="{ item }">
